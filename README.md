@@ -16,13 +16,13 @@ The goal is to measure real bottlenecks first, then implement safe, evidence-bas
 
 Early development. The first milestone is a small, dependency-free Rust profiling core for frame-time statistics. It does not hook into the game or change rendering yet.
 
-`hb-profiler` keeps a bounded window of frame times with O(1) recording and reports average FPS, p50/p95/p99 frame time, the slowest frame and the 1% low FPS. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how Horizon and Starling are structured and where Horizon Boost could integrate.
-
 ## Planned components
 
 | Component | Responsibility | Status |
 |---|---|---|
 | `hb-profiler` | Frame-time samples and benchmark statistics | Initial |
+| `hb-governor` | Adaptive resolution-scale and FPS-cap policy driven by profiler stats and thermal state | Initial (policy only, not wired into the game) |
+| `hb-android` | Device/GPU classification and per-tier tuning presets (starting points, unmeasured) | Initial |
 | `hb-core` | Shared configuration and platform abstractions | Planned |
 | `hb-renderer` | Rendering-path research and supported integrations | Research |
 | `hb-memory` | Resource and allocation measurements | Planned |
@@ -42,12 +42,8 @@ A very high render-loop counter is not automatically equivalent to useful, displ
 This repository is a Rust Cargo workspace. The first crate has no third-party dependencies.
 
 ```sh
-cargo fmt --all -- --check
 cargo test --workspace
-cargo run --release -p hb-profiler --example record_cost
 ```
-
-`record_cost` times `FrameWindow::record` on a full window. Results depend on the machine, so compare runs on the same hardware only.
 
 ## Compatibility
 
