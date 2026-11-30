@@ -53,8 +53,8 @@ impl FrameWindow {
         let mut sorted = self.samples.clone();
         sorted.sort_unstable();
 
-        let average = self.samples.iter().map(Duration::as_secs_f64).sum::<f64>()
-            / self.samples.len() as f64;
+        let average =
+            self.samples.iter().map(Duration::as_secs_f64).sum::<f64>() / self.samples.len() as f64;
 
         Some(FrameStats {
             samples: self.samples.len(),
