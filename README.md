@@ -21,6 +21,7 @@ Early development. The first milestone is a small, dependency-free Rust profilin
 | Component | Responsibility | Status |
 |---|---|---|
 | `hb-profiler` | Frame-time samples and benchmark statistics | Initial |
+| `hb-worldmap` | Persistent explored-area map core: regions, disk format, viewport, waypoints. See [docs/worldmap.md](docs/worldmap.md) | Initial, not yet wired to the game |
 | `hb-core` | Shared configuration and platform abstractions | Planned |
 | `hb-renderer` | Rendering-path research and supported integrations | Research |
 | `hb-memory` | Resource and allocation measurements | Planned |
