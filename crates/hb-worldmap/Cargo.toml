@@ -1,0 +1,9 @@
+[package]
+name = "hb-worldmap"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Persistent explored-area world map core (regions, disk format, viewport, waypoints) for Horizon and Starling"
+
+[dependencies]
